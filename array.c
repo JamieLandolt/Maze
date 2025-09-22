@@ -5,6 +5,7 @@ typedef struct {
     int* data;
     int size;
     int capacity;
+    int err;
 } Array;
 
 Array* init() {
@@ -61,8 +62,14 @@ bool insert(Array* arr, int index, int val) {
     return true;
 }
 
+// Returns -1 and sets arr->err to true if out of bounds
 int get(Array* arr, int index) {
-    return arr->data[index];
+    if (0 <= index && index < size) {
+        return arr->data[index];
+    }
+
+    arr->err = true;
+    return -1;
 }
 
 // Removes the first occurrence of a value somewhere in the array
@@ -73,7 +80,7 @@ bool remove(Array* arr, int val) {
 
             arr->size--; // Important that this is before
             for (int j = i; j < arr->size; j++) {
-                arr->data[i] = arr->data[i+1];
+                arr->data[j] = arr->data[j+1];
             }
 
             return true;
@@ -98,7 +105,13 @@ bool set(Array* arr, int index, int val) {
     return false;
 }
 
+// Returns -1 and sets arr->err to true if out of bounds
 int pop(Array* arr, int index) {
+    if !(0 <= index && index < size) {
+        arr->err = true;
+        return -1;
+    }
+
     int val = arr->data[index];
     arr->data[index] = 0;
 
