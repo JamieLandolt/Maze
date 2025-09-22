@@ -49,8 +49,7 @@ void display_maze(Maze* maze) {
             printf("i: %d, Row: %d, Col: %d\n", i, coords->row, coords->col);
         }
 
-
-
+        for
     }
 }
 
