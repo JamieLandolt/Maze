@@ -73,7 +73,7 @@ int get(Array* arr, int index) {
 }
 
 // Removes the first occurrence of a value somewhere in the array
-bool remove(Array* arr, int val) {
+bool rm(Array* arr, int val) {
     for (int i = 0; i < arr->size; i++) {
         if (arr->data[i] == val) {
             int toRemove = get(arr, i);
